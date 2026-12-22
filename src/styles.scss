@@ -1,0 +1,884 @@
+/* Inter auto-hébergée : évite le saut de taille au hard refresh */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/assets/fonts/inter-latin.woff2') format('woff2');
+}
+
+/* ============================================================
+   Design System Novi - Form.io + Angular 21
+   Palette : Blanc / Noir / Vert (sans dégradés)
+   Tokens extraits du design de référence
+   ============================================================ */
+
+$vert-primaire: #059669;
+$vert-fonce: #047857;
+$vert-clair: #d1fae5;
+$noir-principal: #0f172a;
+$texte-secondaire: #334155;
+$blanc: #ffffff;
+$gris-fond: #f8fafc;
+$bordure: #e2e8f0;
+$bordure-hover: #cbd5e1;
+$erreur: #b91c1c;
+$erreur-fond: #fef2f2;
+$erreur-bordure: #fecaca;
+$succes-texte: #065f46;
+$succes-bordure: #a7f3d0;
+
+/* Rayons */
+$radius-xs: 6px;
+$radius-sm: 8px;
+$radius-md: 10px;
+$radius-lg: 16px;
+$radius-full: 9999px;
+
+/* Espacements */
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 12px;
+$space-lg: 16px;
+$space-xl: 20px;
+$space-2xl: 24px;
+$space-3xl: 32px;
+$space-4xl: 40px;
+$space-section: 48px;
+$space-navbar: 72px;
+
+/* Tailles de police */
+$fs-headline-lg: 1.75rem;
+$lh-headline-lg: 2.25rem;
+$ls-headline-lg: -0.02em;
+$fw-headline-lg: 700;
+
+$fs-headline-lg-mobile: 1.5rem;
+$lh-headline-lg-mobile: 2rem;
+
+$fs-title-md: 1.125rem;
+$lh-title-md: 1.625rem;
+$ls-title-md: -0.02em;
+$fw-title-md: 700;
+
+$fs-body-md: 0.95rem;
+$lh-body-md: 1.5rem;
+
+$fs-body-sm: 0.85rem;
+$lh-body-sm: 1.35rem;
+
+$fs-label-form: 0.85rem;
+$lh-label-form: 1.25rem;
+$ls-label-form: 0.05em;
+$fw-label-form: 600;
+
+$fs-button-md: 1rem;
+$lh-button-md: 1.5rem;
+$fw-button-md: 600;
+
+$fs-badge-sm: 0.75rem;
+$lh-badge-sm: 1rem;
+$ls-badge-sm: 0.06em;
+$fw-badge-sm: 600;
+
+/* Transitions */
+$dur-state-change: 150ms;
+$dur-focus-ring: 120ms;
+$ease-state-change: ease-out;
+$ease-focus-ring: ease-out;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Icônes SVG inline (aucune dépendance à une police externe) */
+.icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+.icon .icon-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: $gris-fond;
+  color: $noir-principal;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ============================================================
+   Utilitaires texte
+   ============================================================ */
+.text-noir-principal { color: $noir-principal; }
+.text-texte-secondaire { color: $texte-secondaire; }
+$text-vert-primaire: $vert-primaire;
+$text-vert-fonce: $vert-fonce;
+$text-blanc: $blanc;
+$text-erreur: $erreur;
+$text-succes-texte: $succes-texte;
+
+.uppercase { text-transform: uppercase; }
+.tracking-tight { letter-spacing: -0.02em; }
+.font-semibold { font-weight: 600; }
+.font-body { font-weight: 400; }
+
+/* ============================================================
+   Navbar (centrée, bords arrondis)
+   ============================================================ */
+.navbar {
+  position: fixed;
+  top: $space-xl;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  height: auto;
+  min-height: 56px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid $bordure;
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2xl;
+  padding: $space-sm $space-xl;
+  width: fit-content;
+  min-width: min(400px, 100%);
+  max-width: 100%;
+  margin: 0 auto;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-md;
+  text-decoration: none;
+}
+
+.navbar-brand .mark {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-xs;
+  background: $noir-principal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.navbar-brand .mark-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: $radius-full;
+  background: $vert-primaire;
+}
+
+.navbar-brand .label {
+  font-family: 'Inter', sans-serif;
+  font-size: $fs-title-md;
+  line-height: $lh-title-md;
+  letter-spacing: $ls-title-md;
+  font-weight: $fw-title-md;
+  color: $noir-principal;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.navbar-link {
+  font-size: $fs-body-sm;
+  line-height: $lh-body-sm;
+  font-weight: 600;
+  color: $vert-fonce;
+  text-decoration: underline;
+  padding: $space-xs $space-sm;
+  border-radius: $radius-xs;
+  transition: all $dur-state-change $ease-state-change;
+}
+
+.navbar-link:hover {
+  text-decoration: underline;
+}
+
+.navbar-link.account-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: $noir-principal;
+  padding: $space-xs;
+}
+
+.navbar-link.account-icon .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.navbar-link.account-icon:hover {
+  color: $vert-fonce;
+  text-decoration: none;
+}
+
+.navbar-text {
+  font-size: $fs-body-sm;
+  line-height: $lh-body-sm;
+  color: $texte-secondaire;
+}
+
+/* ============================================================
+   Hero / En-tête de page
+   ============================================================ */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: $space-section $space-lg $space-xl;
+  max-width: 480px;
+  width: 100%;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+  padding: $space-xs $space-md;
+  border-radius: $radius-full;
+  background: $vert-clair;
+  border: 1px solid $succes-bordure;
+  color: $vert-fonce;
+  font-size: $fs-badge-sm;
+  line-height: $lh-badge-sm;
+  letter-spacing: $ls-badge-sm;
+  font-weight: $fw-badge-sm;
+  text-transform: uppercase;
+}
+
+.hero-badge .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.hero h1 {
+  font-size: $fs-headline-lg;
+  line-height: $lh-headline-lg;
+  letter-spacing: $ls-headline-lg;
+  font-weight: $fw-headline-lg;
+  color: $noir-principal;
+  margin: $space-md 0 $space-xl;
+  text-wrap: balance;
+}
+
+.hero p {
+  font-size: $fs-body-md;
+  line-height: $lh-body-md;
+  color: $texte-secondaire;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   Carte d'inscription (centrée)
+   ============================================================ */
+.register-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-xl $space-lg;
+}
+
+.register-container {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 480px;
+  background: $blanc;
+  border: 1px solid $bordure;
+  border-radius: $radius-lg;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+  padding: $space-4xl;
+}
+
+/* Bandeaux statut (succès / erreur) */
+.status-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-md;
+  padding: $space-lg;
+  border-radius: $radius-md;
+  margin-bottom: $space-2xl;
+}
+
+.status-banner.success {
+  background: $vert-clair;
+  border: 1px solid $succes-bordure;
+  color: $succes-texte;
+}
+
+.status-banner.error {
+  background: $erreur-fond;
+  border: 1px solid $erreur-bordure;
+  color: $erreur;
+}
+
+.status-banner .icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.status-banner.success .icon {
+  color: $vert-fonce;
+}
+
+.status-banner.error .icon {
+  color: $erreur;
+}
+
+.status-banner .title {
+  font-size: $fs-body-sm;
+  line-height: $lh-body-sm;
+  font-weight: 600;
+  margin-bottom: $space-xs;
+}
+
+.status-banner .message {
+  font-size: $fs-body-sm;
+  line-height: $lh-body-sm;
+  display: block;
+}
+
+.status-banner .error-list {
+  margin-top: $space-xs;
+  padding-left: $space-lg;
+  font-size: $fs-body-sm;
+  line-height: $lh-body-sm;
+}
+
+.status-banner .error-list li + li {
+  margin-top: 2px;
+}
+
+/* ============================================================
+   Form.io - Champs et labels
+   ============================================================ */
+.formio-component {
+  width: 100%;
+}
+
+.formio-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.formio-component .formio-form-group,
+.formio-component .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  margin-bottom: $space-md !important;
+}
+
+/* Supprimer les marges et padding par défaut de Form.io sur les conteneurs */
+.formio-component .formio-form,
+.formio-component .formio-form-group,
+.formio-component .form-group,
+.formio-component .formio-component-label-hidden {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Aligner les labels sans espace superflu */
+.formio-component label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: $fs-label-form;
+  line-height: $lh-label-form;
+  letter-spacing: $ls-label-form;
+  font-weight: $fw-label-form;
+  color: $noir-principal;
+  text-transform: uppercase;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.formio-component .required-star {
+  color: $vert-primaire;
+  font-size: $fs-body-sm;
+  line-height: 1;
+  position: relative;
+  top: -1px;
+}
+
+.formio-component .form-control {
+  width: 100%;
+  min-height: 48px;
+  padding: $space-md $space-lg;
+  background: $blanc;
+  border: 1px solid $bordure;
+  border-radius: $radius-md;
+  font-size: $fs-body-md;
+  line-height: $lh-body-md;
+  color: $noir-principal;
+  transition: all $dur-state-change $ease-state-change;
+  box-sizing: border-box;
+}
+
+.formio-component .form-control::placeholder {
+  color: #94a3b8;
+  opacity: 0.6;
+}
+
+.formio-component .form-control:focus {
+  border-color: $vert-primaire;
+  box-shadow: 0 0 0 3px $vert-clair;
+  outline: none;
+}
+
+.formio-component .form-control[readonly] {
+  background: #f1f5f9;
+}
+
+/* Bouton œil pour afficher / masquer les mots de passe */
+.formio-component-password > [ref="element"] {
+  position: relative;
+}
+
+.formio-component-password input.form-control {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: $space-md;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  color: $texte-secondaire;
+  border-radius: $radius-xs;
+  transition: color $dur-state-change $ease-state-change;
+
+  &:hover,
+  &:focus-visible {
+    color: $vert-fonce;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* États d'erreur et succès */
+.formio-component.has-error .form-control {
+  border-color: $erreur;
+}
+
+.formio-component.is-valid .form-control {
+  border-color: $vert-primaire;
+}
+
+.formio-component .formio-errors,
+.formio-component .invalid-feedback {
+  color: $erreur;
+  font-size: $fs-body-sm;
+  line-height: $lh-body-sm;
+  margin-top: $space-xs;
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+}
+
+.formio-component .formio-errors .icon,
+.formio-component .invalid-feedback .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Checkbox CGU */
+.formio-component .form-check {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  margin-bottom: 0 !important;
+}
+
+.formio-component .form-check-input {
+  width: 20px;
+  height: 20px;
+  border: 1px solid $bordure;
+  border-radius: $radius-xs;
+  accent-color: $vert-primaire;
+  margin-top: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.formio-component .form-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: $fs-body-sm;
+  line-height: 1;
+  color: $texte-secondaire;
+  cursor: pointer;
+  margin-bottom: 0 !important;
+}
+
+.formio-component .form-check-label a {
+  font-weight: 600;
+  color: $vert-fonce;
+  text-decoration: underline;
+}
+
+/* Bouton submit Form.io (surcharge classes Bootstrap) */
+.formio-component button.btn,
+.formio-component .btn.btn-primary,
+.formio-component .btn.btn-md,
+.formio-component .btn.btn-block {
+  width: 100% !important;
+  min-height: 48px;
+  padding: $space-md $space-2xl !important;
+  border-radius: $radius-md !important;
+  background: $vert-primaire !important;
+  color: $blanc !important;
+  font-size: $fs-button-md !important;
+  line-height: $lh-button-md !important;
+  font-weight: $fw-button-md !important;
+  border: none !important;
+  transition: all $dur-state-change $ease-state-change !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: $space-sm !important;
+  text-transform: none !important;
+  margin: 0 auto !important;
+}
+
+.formio-component button.btn:hover,
+.formio-component .btn.btn-primary:hover {
+  background: $vert-fonce !important;
+}
+
+.formio-component button.btn:active,
+.formio-component .btn.btn-primary:active {
+  transform: translateY(0) !important;
+}
+
+.formio-component button.btn:disabled,
+.formio-component .btn.btn-primary:disabled {
+  opacity: 0.9 !important;
+  cursor: wait !important;
+}
+
+/* ============================================================
+   Pied de page de la carte
+   ============================================================ */
+.card-footer {
+  margin-top: $space-2xl;
+  padding-top: $space-xl;
+  border-top: 1px solid $bordure;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-md;
+}
+
+.card-footer .security {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  font-size: $fs-body-sm;
+  line-height: $lh-body-sm;
+  color: $texte-secondaire;
+}
+
+.card-footer .security .icon {
+  width: 16px;
+  height: 16px;
+  color: $vert-fonce;
+}
+
+.card-footer .login-link {
+  font-size: $fs-body-sm;
+  line-height: $lh-body-sm;
+  color: $texte-secondaire;
+}
+
+.card-footer .login-link a {
+  font-weight: 600;
+  color: $vert-fonce;
+  text-decoration: underline;
+  margin-left: $space-xs;
+}
+
+/* ============================================================
+   Footer application
+   ============================================================ */
+.app-footer {
+  padding: $space-xl $space-lg;
+  text-align: center;
+  color: $texte-secondaire;
+  font-size: $fs-body-sm;
+  line-height: $lh-body-sm;
+  border-top: 1px solid $bordure;
+}
+
+/* Neutralise le spinner du composant Form.io : le loader du projet est un skeleton */
+.formio-loader-wrapper,
+.formio-loader-spinner {
+  display: none !important;
+}
+
+/* ============================================================
+   Skeleton Loader (remplace le spinner pendant le chargement)
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: $radius-md;
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-line {
+  height: 16px;
+  margin-bottom: $space-sm;
+  background-color: #e2e8f0;
+  border-radius: $radius-sm;
+}
+
+.skeleton-line.short { width: 60%; }
+.skeleton-line.medium { width: 80%; }
+.skeleton-line.long { width: 100%; }
+
+.skeleton-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: $radius-full;
+  background-color: #e2e8f0;
+}
+
+.skeleton-btn {
+  width: 100%;
+  height: 48px;
+  border-radius: $radius-md;
+  background-color: #e2e8f0;
+}
+
+.skeleton-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  width: 100%;
+  margin: 0 auto;
+
+  .skeleton-input-group {
+    .skeleton-label {
+      animation-delay: var(--group-delay, 0ms);
+    }
+    .skeleton-input {
+      animation-delay: calc(var(--group-delay) + 60ms);
+    }
+  }
+
+  .skeleton-checkbox {
+    .skeleton-circle {
+      animation-delay: var(--group-delay, 0ms);
+    }
+    .skeleton-line {
+      animation-delay: calc(var(--group-delay) + 60ms);
+    }
+  }
+
+  .skeleton-btn-container {
+    .skeleton-btn {
+      animation-delay: var(--group-delay, 0ms);
+    }
+  }
+}
+
+.skeleton-input {
+  width: 100%;
+  height: 48px;
+  border-radius: $radius-md;
+  background-color: #e2e8f0;
+}
+
+.skeleton-title {
+  height: 24px;
+  width: 55%;
+  border-radius: $radius-sm;
+  background-color: #e2e8f0;
+}
+
+.skeleton-subtitle {
+  height: 16px;
+  width: 75%;
+  border-radius: $radius-sm;
+  margin-top: $space-xs;
+  background-color: #e2e8f0;
+}
+
+.skeleton-card {
+  width: 100%;
+  max-width: 480px;
+  background: $blanc;
+  border: 1px solid $bordure;
+  border-radius: $radius-lg;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  padding: $space-4xl;
+  margin: 0 auto;
+}
+
+.skeleton-card .skeleton-header {
+  text-align: center;
+  margin-bottom: $space-2xl;
+}
+
+.skeleton-card .skeleton-title { width: 40%; margin: 0 auto; }
+.skeleton-card .skeleton-subtitle { width: 60%; margin: $space-xs auto 0; }
+
+.skeleton-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  margin-bottom: 0;
+}
+
+.skeleton-input-group .skeleton-line { width: 100%; }
+.skeleton-input-group .skeleton-label { height: 14px; width: 40%; border-radius: $radius-sm; background-color: #e2e8f0; }
+
+.skeleton-checkbox {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  margin-bottom: 0;
+}
+
+.skeleton-checkbox .skeleton-circle { width: 20px; height: 20px; flex-shrink: 0; }
+.skeleton-checkbox .skeleton-line { width: 65%; margin-bottom: 0; }
+
+.skeleton-btn-container {
+  margin-top: $space-xs;
+}
+
+.skeleton-btn-container .skeleton-line { width: 100%; margin-bottom: 0; }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 640px) {
+  .navbar {
+    padding: 0 $space-lg;
+  }
+
+  .hero {
+    padding: $space-xl $space-lg $space-xl;
+  }
+
+  .hero h1 {
+    font-size: $fs-headline-lg-mobile;
+    line-height: $lh-headline-lg-mobile;
+  }
+
+  .hero p {
+    font-size: $fs-body-sm;
+    line-height: $lh-body-sm;
+  }
+
+  .register-card {
+    padding: $space-2xl;
+  }
+
+  .register-section {
+    padding: $space-xl $space-sm;
+  }
+
+  .status-banner {
+    padding: $space-md;
+  }
+
+  .card-footer {
+    margin-top: $space-xl;
+    padding-top: $space-lg;
+  }
+}
