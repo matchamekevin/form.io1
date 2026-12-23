@@ -1,6 +1,24 @@
-node_modules
-dist
-.angular
-.kilo
-*.log
-*.cache
+# Angular cache
+.angular/cache/
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+coverage/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
