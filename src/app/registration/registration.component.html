@@ -1,91 +1,92 @@
 <app-navbar />
+<app-soft-background />
 
 <main class="register-section">
-  <div class="register-container">
+    <div class="register-container">
 
-    <!-- En-tête -->
-    <div class="hero">
-      <h1>Créez votre compte</h1>
-      <p>Rejoignez notre plateforme et profitez d'une expérience simple, sécurisée et personnalisée.</p>
-    </div>
-
-    <!-- Carte inscription -->
-    <article class="register-card">
-
-      <!-- Bandeau succès -->
-      <div *ngIf="showSuccess" class="status-banner success" role="status">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9" />
-          <path d="m8.25 12.25 2.5 2.5 5-5.5" />
-        </svg>
-        <div>
-          <span class="title">Compte créé avec succès</span>
-          <span class="message">Un e-mail de confirmation vient d'être envoyé à votre adresse.</span>
-        </div>
+      <!-- En-tête -->
+      <div class="hero">
+        <h1>Créez votre compte</h1>
+        <p>Rejoignez notre plateforme et profitez d'une expérience simple, sécurisée et personnalisée.</p>
       </div>
 
-      <!-- Bandeau erreur -->
-      <div *ngIf="showError" class="status-banner error" role="alert">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 7.75v5.5" />
-          <circle class="icon-dot" cx="12" cy="16.5" r="0.9" />
-        </svg>
-        <div>
-          <span class="title">{{ errorTitle }}</span>
-          <span *ngIf="errorSubtitle" class="message">{{ errorSubtitle }}</span>
-          <ul *ngIf="errorMessages.length" class="error-list">
-            <li *ngFor="let message of errorMessages">{{ message }}</li>
-          </ul>
-        </div>
-      </div>
+      <!-- Carte inscription -->
+      <article class="register-card">
 
-      <!-- Formulaire avec skeleton pendant le chargement -->
-      @if (loading) {
-        <div class="skeleton-form" role="status" aria-busy="true" aria-label="Création du compte en cours">
-          @for (item of [1, 2, 3, 4, 5]; track item; let i = $index) {
-            <div class="skeleton-input-group" [style.--group-delay.ms]="i * 100">
-              <div class="skeleton skeleton-label"></div>
-              <div class="skeleton skeleton-input"></div>
-            </div>
-          }
-          <div class="skeleton-checkbox" style="--group-delay: 500ms;">
-            <span class="skeleton skeleton-circle"></span>
-            <span class="skeleton skeleton-line medium"></span>
-          </div>
-          <div class="skeleton-btn-container" style="--group-delay: 650ms;">
-            <div class="skeleton skeleton-btn"></div>
-          </div>
-        </div>
-      } @else {
-        <formio
-          appPasswordToggle
-          class="formio-component"
-          [form]="form"
-          [(submission)]="submission"
-          [options]="options"
-          [renderOptions]="renderOptions"
-          (submit)="onSubmit($event)"
-          (change)="onChange($event)"
-          (errorChange)="onErrorChange($event)"
-        ></formio>
-      }
-
-      <!-- Pied de carte -->
-      <footer class="card-footer">
-        <div class="security">
+        <!-- Bandeau succès -->
+        <div *ngIf="showSuccess" class="status-banner success" role="status">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
-            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8.25 12.25 2.5 2.5 5-5.5" />
           </svg>
-          <span>Vos informations personnelles sont protégées et sécurisées.</span>
+          <div>
+            <span class="title">Compte créé avec succès</span>
+            <span class="message">Un e-mail de confirmation vient d'être envoyé à votre adresse.</span>
+          </div>
         </div>
-        <div class="login-link">
-          Déjà inscrit ?
-          <a routerLink="/connexion">Se connecter</a>
-        </div>
-      </footer>
-    </article>
 
-  </div>
+        <!-- Bandeau erreur -->
+        <div *ngIf="showError" class="status-banner error" role="alert">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7.75v5.5" />
+            <circle class="icon-dot" cx="12" cy="16.5" r="0.9" />
+          </svg>
+          <div>
+            <span class="title">{{ errorTitle }}</span>
+            <span *ngIf="errorSubtitle" class="message">{{ errorSubtitle }}</span>
+            <ul *ngIf="errorMessages.length" class="error-list">
+              <li *ngFor="let message of errorMessages">{{ message }}</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Formulaire avec skeleton pendant le chargement -->
+        @if (loading) {
+          <div class="skeleton-form" role="status" aria-busy="true" aria-label="Création du compte en cours">
+            @for (item of [1, 2, 3, 4, 5]; track item; let i = $index) {
+              <div class="skeleton-input-group" [style.--group-delay.ms]="i * 100">
+                <div class="skeleton skeleton-label"></div>
+                <div class="skeleton skeleton-input"></div>
+              </div>
+            }
+            <div class="skeleton-checkbox" style="--group-delay: 500ms;">
+              <span class="skeleton skeleton-circle"></span>
+              <span class="skeleton skeleton-line medium"></span>
+            </div>
+            <div class="skeleton-btn-container" style="--group-delay: 650ms;">
+              <div class="skeleton skeleton-btn"></div>
+            </div>
+          </div>
+        } @else {
+          <formio
+            appPasswordToggle
+            class="formio-component"
+            [form]="form"
+            [(submission)]="submission"
+            [options]="options"
+            [renderOptions]="renderOptions"
+            (submit)="onSubmit($event)"
+            (change)="onChange($event)"
+            (errorChange)="onErrorChange($event)"
+          ></formio>
+        }
+
+        <!-- Pied de carte -->
+        <footer class="card-footer">
+          <div class="security">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+            </svg>
+            <span>Vos informations personnelles sont protégées et sécurisées.</span>
+          </div>
+          <div class="login-link">
+            Déjà inscrit ?
+            <a routerLink="/connexion">Se connecter</a>
+          </div>
+        </footer>
+      </article>
+
+    </div>
 </main>

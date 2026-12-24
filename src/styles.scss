@@ -126,6 +126,34 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   Base du background 3D soft (volumes dans soft-background.component)
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 62% at 12% 6%, rgba(16, 185, 129, 0.42) 0%, transparent 66%),
+    radial-gradient(ellipse 76% 60% at 88% 92%, rgba(110, 231, 183, 0.66) 0%, transparent 64%),
+    radial-gradient(ellipse 56% 48% at 84% 22%, rgba(167, 243, 208, 0.62) 0%, transparent 66%),
+    linear-gradient(180deg, #e7f8ef 0%, #dbf3e7 100%);
+}
+
+/* Vignette émeraude douce pour concentrer le regard sur le formulaire */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 65% at 50% 48%, transparent 45%, rgba(4, 120, 87, 0.08) 100%);
 }
 
 a {
@@ -198,7 +226,9 @@ $text-succes-texte: $succes-texte;
   min-width: min(400px, 100%);
   max-width: 100%;
   margin: 0 auto;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 16px 40px -24px rgba(15, 23, 42, 0.12);
 }
 
 .navbar-brand {
@@ -289,7 +319,7 @@ $text-succes-texte: $succes-texte;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: $space-section $space-lg $space-xl;
+  padding: $space-lg $space-lg $space-lg;
   max-width: 480px;
   width: 100%;
 }
@@ -321,7 +351,7 @@ $text-succes-texte: $succes-texte;
   letter-spacing: $ls-headline-lg;
   font-weight: $fw-headline-lg;
   color: $noir-principal;
-  margin: $space-md 0 $space-xl;
+  margin: $space-xs 0 $space-md;
   text-wrap: balance;
 }
 
@@ -334,14 +364,17 @@ $text-succes-texte: $succes-texte;
 }
 
 /* ============================================================
-   Carte d'inscription (centrée)
+   Scène centrée : formulaire seul, background 3D soft autour
    ============================================================ */
 .register-section {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: $space-xl $space-lg;
+  min-height: 100dvh;
+  padding: 96px $space-lg 48px;
+  position: relative;
+  z-index: 1;
 }
 
 .register-container {
@@ -352,13 +385,24 @@ $text-succes-texte: $succes-texte;
   align-items: center;
 }
 
+@media (max-width: 640px) {
+  .register-section {
+    padding: 88px $space-md 40px;
+  }
+}
+
+/* Surface doucement élevée : ombre teintée + reflet interne,
+   sans bordure dure ni cadre qui concurrence le background */
 .register-card {
   width: 100%;
   max-width: 480px;
-  background: $blanc;
-  border: 1px solid $bordure;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(226, 232, 240, 0.72);
   border-radius: $radius-lg;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 28px 70px -32px rgba(4, 120, 87, 0.14),
+    0 16px 48px -10px rgba(5, 150, 105, 0.32);
   overflow: hidden;
   padding: $space-4xl;
 }
@@ -852,7 +896,7 @@ $text-succes-texte: $succes-texte;
   }
 
   .hero {
-    padding: $space-xl $space-lg $space-xl;
+    padding: $space-md $space-lg $space-lg;
   }
 
   .hero h1 {
@@ -870,7 +914,7 @@ $text-succes-texte: $succes-texte;
   }
 
   .register-section {
-    padding: $space-xl $space-sm;
+    padding: 88px $space-sm 40px;
   }
 
   .status-banner {

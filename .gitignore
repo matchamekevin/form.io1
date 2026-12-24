@@ -1,6 +1,9 @@
 # Angular cache
 .angular/cache/
 
+# Outils / skills locaux
+.kilo/
+
 # Dependencies
 node_modules/
 

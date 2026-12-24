@@ -1,88 +1,89 @@
 <app-navbar />
+<app-soft-background />
 
 <main class="register-section">
-  <div class="register-container">
+    <div class="register-container">
 
-    <!-- En-tête -->
-    <div class="hero">
-      <h1>Connectez-vous</h1>
-      <p>Retrouvez votre espace personnel en saisissant vos identifiants.</p>
-    </div>
-
-    <!-- Carte connexion -->
-    <article class="register-card">
-
-      <!-- Bandeau succès -->
-      <div *ngIf="showSuccess" class="status-banner success" role="status">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9" />
-          <path d="m8.25 12.25 2.5 2.5 5-5.5" />
-        </svg>
-        <div>
-          <span class="title">Connexion réussie</span>
-          <span class="message">Bienvenue{{ firstName ? ', ' + firstName : '' }} ! Vous êtes maintenant connecté.</span>
-        </div>
+      <!-- En-tête -->
+      <div class="hero">
+        <h1>Connectez-vous</h1>
+        <p>Retrouvez votre espace personnel en saisissant vos identifiants.</p>
       </div>
 
-      <!-- Bandeau erreur -->
-      <div *ngIf="showError" class="status-banner error" role="alert">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 7.75v5.5" />
-          <circle class="icon-dot" cx="12" cy="16.5" r="0.9" />
-        </svg>
-        <div>
-          <span class="title">Connexion impossible</span>
-          <span *ngIf="errorMessage" class="message">{{ errorMessage }}</span>
-          <span *ngIf="!errorMessage" class="message">Veuillez vérifier les champs du formulaire.</span>
-          <ul *ngIf="errorMessages.length" class="error-list">
-            <li *ngFor="let message of errorMessages">{{ message }}</li>
-          </ul>
-        </div>
-      </div>
+      <!-- Carte connexion -->
+      <article class="register-card">
 
-      <!-- Formulaire avec skeleton pendant le chargement -->
-      @if (loading) {
-        <div class="skeleton-form" role="status" aria-busy="true" aria-label="Chargement du formulaire de connexion">
-          @for (item of [1, 2]; track item; let i = $index) {
-            <div class="skeleton-input-group" [style.--group-delay.ms]="i * 100">
-              <div class="skeleton skeleton-label"></div>
-              <div class="skeleton skeleton-input"></div>
-            </div>
-          }
-          <div class="skeleton-btn-container" style="--group-delay: 250ms;">
-            <div class="skeleton skeleton-btn"></div>
+        <!-- Bandeau succès -->
+        <div *ngIf="showSuccess" class="status-banner success" role="status">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8.25 12.25 2.5 2.5 5-5.5" />
+          </svg>
+          <div>
+            <span class="title">Connexion réussie</span>
+            <span class="message">Bienvenue{{ firstName ? ', ' + firstName : '' }} ! Vous êtes maintenant connecté.</span>
           </div>
         </div>
-      } @else {
-        <formio
-          appPasswordToggle
-          class="formio-component"
-          [form]="form"
-          [(submission)]="submission"
-          [options]="options"
-          [renderOptions]="renderOptions"
-          (submit)="onSubmit($event)"
-          (change)="onChange($event)"
-          (errorChange)="onErrorChange($event)"
-        ></formio>
-      }
 
-      <!-- Pied de carte -->
-      <footer class="card-footer">
-        <div class="security">
+        <!-- Bandeau erreur -->
+        <div *ngIf="showError" class="status-banner error" role="alert">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
-            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7.75v5.5" />
+            <circle class="icon-dot" cx="12" cy="16.5" r="0.9" />
           </svg>
-          <span>Vos informations personnelles sont protégées et sécurisées.</span>
+          <div>
+            <span class="title">Connexion impossible</span>
+            <span *ngIf="errorMessage" class="message">{{ errorMessage }}</span>
+            <span *ngIf="!errorMessage" class="message">Veuillez vérifier les champs du formulaire.</span>
+            <ul *ngIf="errorMessages.length" class="error-list">
+              <li *ngFor="let message of errorMessages">{{ message }}</li>
+            </ul>
+          </div>
         </div>
-        <div class="login-link">
-          Pas encore de compte ?
-          <a routerLink="/inscription">Créer un compte</a>
-        </div>
-      </footer>
-    </article>
 
-  </div>
+        <!-- Formulaire avec skeleton pendant le chargement -->
+        @if (loading) {
+          <div class="skeleton-form" role="status" aria-busy="true" aria-label="Chargement du formulaire de connexion">
+            @for (item of [1, 2]; track item; let i = $index) {
+              <div class="skeleton-input-group" [style.--group-delay.ms]="i * 100">
+                <div class="skeleton skeleton-label"></div>
+                <div class="skeleton skeleton-input"></div>
+              </div>
+            }
+            <div class="skeleton-btn-container" style="--group-delay: 250ms;">
+              <div class="skeleton skeleton-btn"></div>
+            </div>
+          </div>
+        } @else {
+          <formio
+            appPasswordToggle
+            class="formio-component"
+            [form]="form"
+            [(submission)]="submission"
+            [options]="options"
+            [renderOptions]="renderOptions"
+            (submit)="onSubmit($event)"
+            (change)="onChange($event)"
+            (errorChange)="onErrorChange($event)"
+          ></formio>
+        }
+
+        <!-- Pied de carte -->
+        <footer class="card-footer">
+          <div class="security">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+            </svg>
+            <span>Vos informations personnelles sont protégées et sécurisées.</span>
+          </div>
+          <div class="login-link">
+            Pas encore de compte ?
+            <a routerLink="/inscription">Créer un compte</a>
+          </div>
+        </footer>
+      </article>
+
+    </div>
 </main>

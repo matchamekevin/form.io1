@@ -6,12 +6,13 @@ import { AuthService } from '../auth/auth.service';
 import { FORMIO_OPTIONS, FORMIO_RENDER_OPTIONS } from '../shared/formio.config';
 import { NavbarComponent } from '../shared/navbar.component';
 import { PasswordToggleDirective } from '../shared/password-toggle.directive';
+import { SoftBackgroundComponent } from '../shared/soft-background.component';
 import { REGISTRATION_FORM } from './registration.form';
 
 @Component({
   selector: 'app-registration',
   standalone: true,
-  imports: [CommonModule, FormioModule, RouterLink, NavbarComponent, PasswordToggleDirective],
+  imports: [CommonModule, FormioModule, RouterLink, NavbarComponent, PasswordToggleDirective, SoftBackgroundComponent],
   templateUrl: './registration.component.html',
   styleUrls: ['./registration.component.scss']
 })
